@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الدور</title>
+<meta name="description" content="لعبة تدريب على خدمة العملاء: تفتح شباكك، وتهدئ العملاء، وتفهم مشكلتهم، وتعرض حلا يناسبهم قبل أن يغلق الفرع.">
+<meta name="author" content="محمد أيمن">
+<meta name="theme-color" content="#142D34">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الدور">
+<meta property="og:description" content="لعبة تدريب على خدمة العملاء: تفتح شباكك، وتهدئ العملاء، وتفهم مشكلتهم، وتعرض حلا يناسبهم قبل أن يغلق الفرع.">
+<meta property="og:url" content="https://muhammed-atheer.github.io/aldor/">
+<meta property="og:image" content="https://muhammed-atheer.github.io/aldor/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="world">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <button class="hit" id="h0" hidden></button><button class="hit" id="h1" hidden></button>
+  <div id="say" class="bb" aria-live="polite"></div><div id="me" class="bb" aria-live="polite"></div>
+  <div id="led"><div><small>الدور</small><b id="no">--</b></div><b id="tm">9:00</b><div class="e"><b id="sc">0</b><small>/13</small><svg width="24" height="24" viewBox="0 0 24 24" fill="#FFC95C" aria-label="نجمة"><path d="M12 2.500l2.900 6.300 6.900.7-5.200 4.600 1.500 6.800L12 17.400l-6.100 3.500 1.500-6.800L2.200 9.500l6.900-.7z"/></svg><button id="mute" aria-label="كتم الصوت"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="wv" d="M17 8.500q3.500 3.500 0 7M19.800 6q6 6 0 12"/></svg></button></div></div>
+  <div id="paper" hidden></div>
+  <div id="ui"></div>
+  <div id="hint" hidden></div>
+</main>
+<script src="js/util.js"></script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/rig.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
