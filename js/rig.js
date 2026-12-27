@@ -98,15 +98,7 @@ const ghutra = (a, b, x) => ({
   check: x,
 });
 const LOOK = {
-  noha: {
-    s: 0,
-    h: '#5A4334',
-    f: 1,
-    g: 'cardigan',
-    c: ['#B4946A', '#947750', '#EDE6DA'],
-    vo: 228,
-    ...hijab('#6D8B83', '#587269', '#4B625A'),
-  },
+  noha: { s: 0, h: '#5A4334', f: 1, g: 'cardigan', c: ['#B4946A', '#947750', '#EDE6DA'], ...hijab('#6D8B83', '#587269', '#4B625A') },
   munir: {
     s: 0,
     h: '#7C736B',
@@ -115,23 +107,13 @@ const LOOK = {
     g: 'suit',
     c: ['#3C4A52', '#2B373E', '#7B2F2A'],
     leg: '#2D3940',
-    vo: 104,
     my: 3,
     tall: 4,
     back: [['M91 58c-8 8-9 26-5 40l9 5V60zM149 58c8 8 9 26 5 40l-9 5V60z', '#8E857C', -4]],
     front: [],
     mst: ['#6A6058', 'M103 111c4-8 13-8 17-3 4-5 13-5 17 3-6 3-12 3-17 0-5 3-11 3-17 0z'],
   },
-  umsara: {
-    s: 1,
-    h: '#3B2A24',
-    f: 1,
-    age: 1,
-    g: 'abaya',
-    c: ['#33303B', '#24222B', '#8D6E93'],
-    vo: 198,
-    ...hijab('#6A4259', '#523346', '#412636'),
-  },
+  umsara: { s: 1, h: '#3B2A24', f: 1, age: 1, g: 'abaya', c: ['#33303B', '#24222B', '#8D6E93'], ...hijab('#6A4259', '#523346', '#412636') },
   yousef: {
     s: 1,
     h: '#231A17',
@@ -139,7 +121,6 @@ const LOOK = {
     g: 'polo',
     c: ['#5C7B95', '#48637A', '#7392AB'],
     leg: '#2C3238',
-    vo: 132,
     tall: 10,
     back: [],
     beard: ['#231A17', 0.74],
@@ -153,7 +134,6 @@ const LOOK = {
     h: '#231A17',
     g: 'thobe',
     c: ['#F3F0E9', '#D3CCBE', '#C4922F'],
-    vo: 118,
     tall: 6,
     beard: ['#231A17', 0.8],
     ...ghutra('#FAF8F3', '#DAD4C8'),
@@ -166,7 +146,6 @@ const LOOK = {
     g: 'vest',
     c: ['#66755A', '#505D46', '#EEEBE4'],
     leg: '#77694F',
-    vo: 98,
     tall: -12,
     back: [['M91 68c-6 8-7 22-3 36l7 3V70zM149 68c6 8 7 22 3 36l-7 3V70z', '#DAD5CD', -4]],
     beard: ['#EDEAE4', 1],
@@ -183,7 +162,6 @@ const LOOK = {
     g: 'blouse',
     c: ['#9A5447', '#7D4238', '#5B3A2C'],
     leg: '#2F3A44',
-    vo: 236,
     back: [
       ['M84 70c0-32 16-48 37-48s39 16 38 50c0 36 8 66 15 96-14 12-30 10-35 4h-40c-8 6-22 6-31-4 8-30 16-62 16-98z', '#38241D', -5],
       ['M146 30c14 12 14 30 13 44 0 36 8 64 15 94-10 8-22 10-28 6 8-48 9-100 0-144z', '#2A1A15', -5],
@@ -197,7 +175,6 @@ const LOOK = {
     g: 'hoodie',
     c: ['#4C5F6C', '#3A4A56', '#5E7381'],
     leg: '#34302C',
-    vo: 148,
     tall: 2,
     back: [],
     front: [
@@ -206,13 +183,12 @@ const LOOK = {
     ],
     glass: 1,
   },
-  huda: { s: 2, h: '#241813', f: 1, g: 'coat', c: ['#CFC5B4', '#AFA48F', '#F1ECE2'], vo: 214, ...hijab('#33475C', '#273749', '#1E2C3B') },
+  huda: { s: 2, h: '#241813', f: 1, g: 'coat', c: ['#CFC5B4', '#AFA48F', '#F1ECE2'], ...hijab('#33475C', '#273749', '#1E2C3B') },
   fahd: {
     s: 0,
     h: '#2B211D',
     g: 'thobe',
     c: ['#DDD6C8', '#BDB4A2', '#8A7B5C'],
-    vo: 124,
     my: 2,
     tall: 4,
     mst: ['#2B211D', 'M104 111c4-6 12-6 16-2 4-4 12-4 16 2-5 2-11 2-16 0-5 2-11 2-16 0z'],
@@ -300,6 +276,7 @@ function Person(id) {
     mood: '',
     moodT: 0,
     talk: 0,
+    lip: 0,
     syl: 0,
     blink: 1 + Math.random() * 3,
     hs: { l: 'rest', r: 'rest' },
@@ -596,13 +573,13 @@ function updatePerson(p, dt) {
   if (p.blink < 0) p.blink = 1.6 + Math.random() * 3.5;
   q.lid.t = p.blink < 0.12 ? 0 : lid;
   q.fl.t = clamp((h - 45) / 55, 0, 1);
-  if (p.talk > 0) {
-    p.talk = Math.max(0, p.talk - dt);
+  p.talk = Math.max(0, p.talk - dt);
+  if (p.lip > 0) {
+    p.lip -= dt;
     p.syl -= dt;
     if (p.syl < 0) {
-      p.syl = 0.075 + Math.random() * 0.06;
-      p.onSyl && p.onSyl(p);
-      q.op.t = Math.random() < 0.24 ? 0.05 : lerp(0.35, 1, Math.random()) * lerp(0.6, 1.15, h / 100);
+      p.syl = 0.12 + Math.random() * 0.08;
+      q.op.t = Math.random() < 0.24 ? 0.05 : lerp(0.3, 0.9, Math.random()) * lerp(0.6, 1.15, h / 100);
     }
   } else q.op.t = m === 'wow' ? 0.5 : m === 'happy' ? 0.28 : h > 92 ? 0.2 : 0;
 }
@@ -701,7 +678,8 @@ function drawProp(c, k, no) {
     c.fillRect(-6, -34, 46, 9);
     c.fillStyle = '#F6E9C9';
     c.fillRect(12, -34, 10, 40);
-  } else {
+  } else if (PROP[k]) PROP[k](c);
+  else {
     c.rotate(0.14);
     c.fillStyle = '#FFFDF6';
     rr(c, -2, -34, 28, 40, 2);
@@ -774,21 +752,21 @@ function drawFace(c, p) {
       c.globalAlpha = L.beard[1];
       c.fillStyle = L.beard[0];
       c.translate(0, op * 3);
-      c.fill(BEARD);
+      c.fill(L.beard[2] ? BRD[L.beard[2]] : BEARD);
       c.globalAlpha = 1;
     });
   at(13, () => {
     c.strokeStyle = T[2];
     c.lineWidth = 2.2;
-    c.stroke(NOSE);
+    c.stroke(L.nose ? NOSES[L.nose] : NOSE);
   });
   /* العينان */
   at(9, () => {
     for (const s of [-1, 1]) {
       const x = 120 + s * 12.6,
-        w = 6.8 * (1 - 0.2 * Y * s),
+        w = 6.8 * (L.eye || 1) * (1 - 0.2 * Y * s),
         o = Math.max(0, q.lid.v),
-        hh = 8 * o,
+        hh = 8 * o * (L.eye || 1),
         cheek = clamp(q.sm.v - 0.5, 0, 0.5) * 4;
       if (o < 0.16) {
         c.strokeStyle = '#2A1C16';
@@ -825,8 +803,8 @@ function drawFace(c, p) {
       if (L.f && s > 0) c.lineTo(x + w + 2.3, 82.8);
       c.stroke();
     }
-    c.strokeStyle = L.h;
-    c.lineWidth = 3.7;
+    c.strokeStyle = L.brow || L.h;
+    c.lineWidth = L.bt || 3.7;
     for (const s of [-1, 1]) {
       c.save();
       c.translate(120 + s * 13, 75.5 + q.bY.v);
@@ -847,10 +825,17 @@ function drawFace(c, p) {
   });
   if (L.glass)
     at(10.5, () => {
-      c.strokeStyle = '#26323A';
-      c.lineWidth = 2.3;
+      c.strokeStyle = L.gc || '#26323A';
+      c.lineWidth = L.glass === 3 ? 3.6 : 2.3;
       for (const x of [97.5, 123]) {
-        rr(c, x, 76.5, 20, 16.5, 6.5);
+        if (L.glass === 2) {
+          c.beginPath();
+          c.arc(x + 10 - (x < 120 ? 0.6 : -0.6), 85, 10.2, 0, TAU);
+        } else rr(c, x, 76.5, 20, 16.5, L.glass === 3 ? 3 : 6.5);
+        if (L.glass === 2) {
+          c.fillStyle = '#FFFFFF1F';
+          c.fill();
+        }
         c.stroke();
       }
       c.beginPath();
@@ -887,8 +872,8 @@ function drawFace(c, p) {
       }
       c.restore();
     }
-    c.strokeStyle = T[2];
-    c.lineWidth = 2.2;
+    c.strokeStyle = L.lip || T[2];
+    c.lineWidth = L.lip ? 2.8 : 2.2;
     c.stroke();
     if (L.mst) {
       c.fillStyle = L.mst[0];
@@ -903,7 +888,7 @@ function headSpace(c, p, f) {
   c.save();
   c.translate(120 + q.yaw.v * 4, 150 + ln * 11 + q.bob.v * 0.6);
   c.rotate(q.hr.v);
-  c.scale(1 + ln * 0.05, 1 + ln * 0.05);
+  c.scale(((1 + ln * 0.05) * (p.L.hw || 1)) / (p.L.bw || 1), (1 + ln * 0.05) * (p.L.hh || 1));
   c.translate(-120, -150);
   f();
   c.restore();
@@ -918,8 +903,15 @@ const layer = (c, p, e) => {
     c.rotate(clamp(q.tail.v * 0.05, -0.22, 0.22));
     c.translate(-120, -60);
   }
-  c.fillStyle = fill;
-  c.fill(d, rule || 'nonzero');
+  if (e[5]) {
+    c.strokeStyle = fill;
+    c.lineWidth = e[5];
+    c.lineCap = c.lineJoin = 'round';
+    c.stroke(d);
+  } else {
+    c.fillStyle = fill;
+    c.fill(d, rule || 'nonzero');
+  }
   c.restore();
 };
 function garment(c, p) {
@@ -998,6 +990,8 @@ function garment(c, p) {
     S(b, 4, 'M106 170v194M134 170v194');
     F('#EDE6DA', 'M100 260a3 3 0 1 0 .1 0zM100 290a3 3 0 1 0 .1 0z');
   }
+  if (WEAR[g]) WEAR[g](F, S, a, b, x, T, c, p.L);
+  for (const [k, ...o] of p.L.acc || []) ACC[k](F, S, c, ...o);
   c.restore();
 }
 const SHO = [66, 174];
@@ -1023,12 +1017,12 @@ const sleeve = (c, x1, y1, x2, y2, r1, r2) => {
 function drawUpper(c, p, s) {
   const A = armAt(p, s),
     L = p.L,
-    [a, b] = L.c,
+    [a, b] = L.sl || L.c,
     T = TONE[L.s],
     R = s === 'r',
     mx = lerp(A.sx, A.ex, 0.66),
     my = lerp(A.sy, A.ey, 0.66);
-  if (L.g === 'polo') {
+  if (BARE[L.g]) {
     c.fillStyle = T[1];
     limb(c, A.sx + 1, A.sy + 2, A.ex + 1.5, A.ey + 1, 15, 13.5);
     c.fill();
@@ -1058,11 +1052,12 @@ function drawUpper(c, p, s) {
 function drawFore(c, p, s) {
   const A = armAt(p, s),
     L = p.L,
-    [a, b, x] = L.c,
+    [a, b] = L.sl || L.c,
+    x = L.c[2],
     T = TONE[L.s],
     q = p.q,
-    bare = L.g === 'polo',
-    w = L.g === 'abaya' || L.g === 'thobe' || L.g === 'coat' ? 18 : 14.5,
+    bare = BARE[L.g],
+    w = L.g === 'abaya' || L.g === 'thobe' || L.g === 'coat' || L.wide ? 18 : 14.5,
     an = Math.atan2(A.hy - A.ey, A.hx - A.ex),
     wx = A.hx - Math.cos(an) * 3,
     wy = A.hy - Math.sin(an) * 3,
@@ -1105,11 +1100,19 @@ function drawFore(c, p, s) {
   c.fillStyle = col;
   sleeve(c, A.ex, A.ey, wx - 1, wy - 0.5, 15.5, w - 2);
   c.fill();
+  if (L.cuff) {
+    const u = 0.8,
+      cx = lerp(A.ex, wx, u),
+      cy = lerp(A.ey, wy, u);
+    c.fillStyle = L.cuff;
+    sleeve(c, cx, cy, wx - 0.5, wy, w - 3.5, w - 2.5);
+    c.fill();
+  }
 }
 function legs(c, p) {
   const L = p.L,
     w = Math.sin(p.ph) * p.sp,
-    long = { abaya: 1, thobe: 1, coat: 1, cardigan: 1 }[L.g];
+    long = L.long || { abaya: 1, thobe: 1, coat: 1, cardigan: 1 }[L.g];
   c.lineCap = 'round';
   for (const s of [-1, 1]) {
     const u = Math.max(0, w * s),
@@ -1144,7 +1147,7 @@ function drawPerson(c, p, X, Yh, s, part) {
   c.translate(-120, -85 - up + q.bob.v - Math.abs(Math.sin(p.ph)) * 7 * p.sp);
   c.translate(120, 340);
   c.rotate(q.roll.v);
-  c.scale((1 - k * 0.5) * (1 + q.lean.v * 0.035), (1 + k) * (1 + q.lean.v * 0.02));
+  c.scale((1 - k * 0.5) * (1 + q.lean.v * 0.035) * (p.L.bw || 1), (1 + k) * (1 + q.lean.v * 0.02));
   c.translate(-120, -340);
   if (part !== 'l' && part !== 'r') {
     if (p.z > 0.3) legs(c, p);
@@ -1182,19 +1185,24 @@ function drawPerson(c, p, X, Yh, s, part) {
         c.lineCap = 'round';
         c.stroke(AGAL);
       }
+      if (p.L.top) for (const [k, ...o] of p.L.top) TOP[k](c, p, ...o);
     });
     const d = p.L.drape;
     if (d) {
       c.save();
       c.translate(q.yaw.v * 2, q.lean.v * 6);
       c.fillStyle = d[0];
-      c.fill(DR[0]);
+      c.fill(d[3] || DR[0]);
       c.fillStyle = d[1];
       c.fill(DR[1]);
       c.strokeStyle = d[2];
       c.lineWidth = 2.6;
       c.lineCap = 'round';
       c.stroke(DR[2]);
+      if (d[4]) {
+        c.clip(d[3] || DR[0]);
+        PATS[d[4][0]](c, d[4][1]);
+      }
       c.restore();
     }
   }
