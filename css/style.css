@@ -107,6 +107,15 @@
     U+FECA-FECC, U+FECE-FED0, U+FED2-FED4, U+FED6-FED8, U+FEDA-FEDC, U+FEDE-FEE0, U+FEE2-FEE4, U+FEE6-FEE8, U+FEEA-FEEC, U+FEEE, U+FEF0,
     U+FEF2-FEFC;
 }
+@font-face {
+  font-family: 'Lalezar';
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/lalezar-latin-400-normal.woff2) format('woff2');
+  unicode-range:
+    U+0, U+D, U+20-7E, U+A0-A9, U+AB-AC, U+AE-B1, U+B4, U+B6-B8, U+BB, U+BF-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304,
+    U+308-309, U+323, U+2002, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
 
 /* اللعبة */
 :root {
@@ -227,6 +236,9 @@ p {
   gap: 5px;
   justify-content: flex-start;
 }
+[dir='ltr'] #led .e {
+  justify-content: flex-end;
+}
 #led .e small {
   font:
     600 21px/1 Handjet,
@@ -238,6 +250,9 @@ p {
 }
 #led .e button {
   order: -2;
+}
+[dir='ltr'] #led .e button {
+  order: 2;
 }
 #led .e button svg {
   order: 0;
@@ -276,6 +291,32 @@ p {
     transform: none;
   }
 }
+/* زر اللغة: على الباب قبل اللعب، وفي الشريط أثناءه */
+#lgc {
+  display: none;
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top));
+  inset-inline-end: 12px;
+  height: 44px;
+  padding: 0 18px 2px;
+  border-radius: 22px;
+  background: #142d34e6;
+  color: #fff;
+  font-weight: 700;
+  font-size: 17px;
+  box-shadow: 0 0 0 2px #c4922f;
+}
+#ui.cover ~ #lgc,
+#ui.name ~ #lgc {
+  display: block;
+}
+#led #lgt {
+  width: 36px;
+  height: 44px;
+  color: #9db8ba;
+  font-weight: 700;
+  font-size: 15px;
+}
 #mute {
   width: 40px;
   height: 44px;
@@ -299,17 +340,6 @@ p {
   pointer-events: none;
   text-wrap: balance;
   will-change: transform;
-}
-.bb i {
-  font-style: normal;
-  display: inline-block;
-  animation: wd 0.2s both;
-}
-@keyframes wd {
-  from {
-    opacity: 0;
-    transform: translateY(7px) scale(0.7);
-  }
 }
 #me {
   color: #17323a;
@@ -402,6 +432,7 @@ p {
   font-size: 20px;
   text-align: center;
   line-height: 1.4;
+  text-wrap: balance;
 }
 .row {
   display: grid;
@@ -489,6 +520,7 @@ p {
   position: relative;
 }
 .nt {
+  text-wrap: balance;
   min-height: 44px;
   border: 2px dashed #55777c;
   border-radius: 6px;
@@ -698,7 +730,7 @@ p {
 }
 .x {
   position: absolute;
-  left: -7px;
+  inset-inline-end: -7px;
   top: -13px;
   width: 34px;
   height: 34px;
@@ -762,7 +794,7 @@ p {
   font-weight: 600;
 }
 .end .row {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 52px;
 }
 /* الإيصال */
 #paper {
@@ -852,9 +884,13 @@ p {
 .bl::before {
   content: '';
   position: absolute;
-  inset: 0 0 0 auto;
+  inset-block: 0;
+  inset-inline-start: 0;
   width: var(--v);
   background: repeating-linear-gradient(270deg, var(--c) 0 8px, transparent 8px 10px);
+}
+[dir='ltr'] .bl::before {
+  background: repeating-linear-gradient(90deg, var(--c) 0 8px, transparent 8px 10px);
 }
 .bl u {
   position: absolute;
@@ -867,6 +903,12 @@ p {
   direction: ltr;
   text-align: left;
   font-variant-numeric: tabular-nums;
+}
+[dir='ltr'] .sk b {
+  text-align: right;
+}
+[dir='ltr'] .sk {
+  grid-template-columns: 144px 1fr 44px;
 }
 .cs {
   margin-top: 14px;
@@ -911,6 +953,27 @@ p {
   width: 100%;
   height: 20px;
 }
+.met {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.met i {
+  height: 8px;
+  border-radius: 4px;
+  background: #dde3df;
+  overflow: hidden;
+}
+.met i::before {
+  content: '';
+  display: block;
+  height: 100%;
+  width: var(--v);
+  background: #3a7488;
+  border-radius: 4px;
+}
 .tip {
   margin-top: 14px;
   background: #f6e9c9;
@@ -941,7 +1004,7 @@ p {
 }
 .rank {
   position: absolute;
-  left: 14px;
+  inset-inline-end: 14px;
   top: 84px;
   font-weight: 700;
   font-size: 22px;
@@ -956,6 +1019,17 @@ p {
 .rank.top {
   color: var(--red);
   font-size: 25px;
+}
+[dir='ltr'] .rank {
+  inset-inline-end: 10px;
+  top: 100px;
+  font-size: 15.5px;
+  line-height: 1.15;
+  white-space: pre;
+  text-align: center;
+  border-width: 3px;
+  border-radius: 10px;
+  padding: 6px 10px 7px;
 }
 @keyframes rk {
   from {
@@ -1033,6 +1107,10 @@ p {
   }
   .card {
     min-height: 70px;
+    font-size: 14px;
+    line-height: 1.2;
+    gap: 3px;
+    padding-block: 6px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
