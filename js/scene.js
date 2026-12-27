@@ -116,10 +116,7 @@ function paintWall() {
   F('#E3B95B', 403, -191, 124, 176);
   F('#F3F0E9', 412, -182, 106, 158);
   g.fillStyle = '#17323A';
-  g.font = '700 17.500px ' + AR;
-  g.textAlign = 'center';
-  g.direction = 'rtl';
-  g.fillText('موظف الشهر', 465, -157);
+  champT(g, 465, -157);
   /* مقاعد الانتظار */
   for (const X of [-740, -655, -570, 940])
     for (const e of [0]) {
@@ -495,6 +492,19 @@ const tintHall = () => {
   c.restore();
 };
 
+/* عنوان إطار موظف الشهر */
+const champT = (g, x, y) => {
+  g.textAlign = 'center';
+  g.direction = LG ? 'ltr' : 'rtl';
+  if (LG) {
+    g.font = '700 14px ' + AR;
+    g.fillText('Employee', x, y - 5);
+    g.fillText('of the Month', x, y + 10);
+  } else {
+    g.font = '700 17.500px ' + AR;
+    g.fillText('موظف الشهر', x, y);
+  }
+};
 /* ========== الكاونتر وما عليه ========== */
 const obj = {
   mug: { y: 0, v: 0, r: 0, w: 0 },
@@ -625,7 +635,7 @@ function drawObjects() {
     c.font = '700 15px ' + AR;
     c.fillText(plateName || '...', 0, -15);
     c.font = '600 9.500px ' + AR;
-    c.fillText('شباك 3', 0, -5);
+    c.fillText(tl('شباك 3', 'Window 3'), 0, -5);
     if (plateGlow > 0) {
       c.globalAlpha = plateGlow;
       c.fillStyle = '#FFFFFF';
@@ -682,7 +692,7 @@ function drawPulse(p, win = 26) {
   c.setLineDash([]);
   if (p && p.tr.length) {
     const t0 = Math.max(0, p.seen - win * 0.9),
-      X = (t) => x0 + w - 8 - ((t - t0) / win) * (w - 16),
+      X = (t) => (LG ? x0 + 8 + ((t - t0) / win) * (w - 16) : x0 + w - 8 - ((t - t0) / win) * (w - 16)),
       g = c.createLinearGradient(0, y0, 0, y0 + h);
     g.addColorStop(0, '#FF6B57');
     g.addColorStop(0.34, '#F0B95B');
@@ -754,10 +764,17 @@ function paintShutter() {
     t = tc.getContext('2d');
   t.scale(D, D);
   t.textAlign = 'center';
-  t.direction = 'rtl';
-  t.font = `400 ${fs}px Lalezar,${AR}`;
+  t.direction = LG ? 'ltr' : 'rtl';
   t.fillStyle = '#F3F0E9';
-  t.fillText('الدور', cx, y);
+  if (LG) {
+    const q = Math.min(W * 0.27, CY * 0.25, 190);
+    t.font = `400 ${q}px Lalezar,${AR}`;
+    t.fillText('THE', cx, y - q * 0.86);
+    t.fillText('QUEUE', cx, y + q * 0.06);
+  } else {
+    t.font = `400 ${fs}px Lalezar,${AR}`;
+    t.fillText('الدور', cx, y);
+  }
   t.globalCompositeOperation = 'source-atop';
   for (let q = 0; q < CY; q += SL) {
     const k = t.createLinearGradient(0, q, 0, q + SL);
@@ -891,7 +908,7 @@ function drawShutter() {
     c.font = '700 23px ' + AR;
     c.textAlign = 'center';
     c.direction = 'rtl';
-    c.fillText(op ? 'مفتوح' : 'مغلق', 0, 31);
+    c.fillText(op ? tl('مفتوح', 'OPEN') : tl('مغلق', 'CLOSED'), 0, 31);
     c.restore();
   }
 }
@@ -1221,10 +1238,7 @@ function drawChamp(ox, Sw, lit) {
     c.fillStyle = '#FFFDF6';
     c.fillRect(-53, -90, 106, 158);
     c.fillStyle = '#17323A';
-    c.font = '700 17.500px ' + AR;
-    c.textAlign = 'center';
-    c.direction = 'rtl';
-    c.fillText('موظف الشهر', 0, -65);
+    champT(c, 0, -65);
     c.restore();
   }
   c.scale(Sw * cs.v, Sw * cs.v);

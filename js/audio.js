@@ -1,4 +1,4 @@
-/* الصوت: الموسيقى والمؤثرات وأصوات العملاء، كلها مولدة بالكود */
+/* الصوت: الموسيقى والمؤثرات، كلها مولدة بالكود */
 /* ========== الصوت: كل شيء مولد في المتصفح ========== */
 let AC,
   out,
@@ -77,6 +77,16 @@ const snd = {
   pop() {
     tone(420, 0.08, 0.17, { to: 660, ty: 'triangle' });
   },
+  /* نغمة واحدة مع كل رد، تقول مزاج العميل: تهبط إذا كان غاضبا، وتصعد إذا هدأ */
+  mood(h) {
+    const n = h >= 70 ? [262, 208] : h >= 45 ? [392, 370] : [523, 784],
+      v = h >= 70 ? 0.075 : 0.055;
+    n.forEach((f, i) => {
+      tone(f, 0.34, v, { w: i * 0.1, a: 0.006 });
+      tone(f * 2, 0.2, v * 0.32, { w: i * 0.1, a: 0.006, ty: 'triangle' });
+      tone(f * 4, 0.05, v * 0.22, { w: i * 0.1 });
+    });
+  },
   tap() {
     tone(340, 0.06, 0.22, { to: 230, ty: 'triangle' });
     noise(0.025, 0.16, { f: 2600 });
@@ -154,41 +164,6 @@ const snd = {
     noise(0.02, v * 0.9, { ty: 'lowpass', f: 800 });
   },
 };
-/* لكل شخص نبرة: مقطع قصير مع كل حركة فم */
-const VOW = [
-  [780, 1250],
-  [340, 2200],
-  [380, 820],
-  [520, 1750],
-  [540, 920],
-];
-function babble(b) {
-  if (!AC || muted) return;
-  const h = b.heat / 100,
-    s = AC.currentTime,
-    d = 0.055 + Math.random() * 0.035,
-    o = AC.createOscillator(),
-    g = AC.createGain(),
-    V = VOW[(Math.random() * 5) | 0],
-    k = b.wait ? 0.4 : 1;
-  o.type = 'sawtooth';
-  const f = b.L.vo * (0.93 + Math.random() * 0.16) * (1 + h * 0.22);
-  o.frequency.setValueAtTime(f, s);
-  o.frequency.linearRampToValueAtTime(f * (0.9 + Math.random() * 0.1), s + d);
-  g.gain.setValueAtTime(0.0001, s);
-  g.gain.linearRampToValueAtTime((0.34 + 0.26 * h) * k, s + 0.012);
-  g.gain.exponentialRampToValueAtTime(0.0006, s + d);
-  for (const F of V) {
-    const q = AC.createBiquadFilter();
-    q.type = 'bandpass';
-    q.frequency.value = F;
-    q.Q.value = 6;
-    o.connect(q).connect(g);
-  }
-  g.connect(out);
-  o.start(s);
-  o.stop(s + d + 0.02);
-}
 /* موسيقى انتظار: هادئة، وتسرع وتختل كلما ارتفع التوتر */
 const CH = [
     [53, 57, 60, 64],

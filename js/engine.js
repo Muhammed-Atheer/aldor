@@ -141,14 +141,16 @@ function Engine(list, { shift = 0, arrive = [0, 0, 0, 0, 0], clock = true, pace 
   };
   return S;
 }
-/* اختيار عملاء الوردية من أعلى مهارتين احتياجا */
-function compose(top, pool, rnd = Math.random) {
+/* اختيار عملاء الوردية من أعلى مهارتين احتياجا. met: من قابلهم اللاعب بالترتيب، فلا يعود أحد قبل أن يظهر الجميع */
+function compose(top, pool, met = [], rnd = Math.random) {
   const sh = (a) =>
       a
         .map((v) => [rnd(), v])
         .sort((x, y) => x[0] - y[0])
         .map((v) => v[1]),
-    by = (k) => sh(pool.filter((c) => c.k === k)),
+    age = (c) => met.indexOf(c.id),
+    old = (a) => [...a].sort((x, y) => age(x) - age(y)),
+    by = (k) => old(sh(pool.filter((c) => c.k === k))),
     real = top.filter((k) => k !== 'queue'),
     press = top.includes('queue'),
     A = by(real[0] || 'calm');
@@ -157,6 +159,8 @@ function compose(top, pool, rnd = Math.random) {
     const o = ['calm', 'ask', 'limit'].filter((k) => k !== (real[0] || 'calm'));
     L = [...A.slice(0, 3), by(o[0])[0], by(o[1])[0]];
   } else L = [...A.slice(0, 3), ...by(real[1]).slice(0, 2)];
+  const fresh = sh(pool.filter((c) => age(c) < 0 && !L.includes(c)));
+  L = L.map((c) => (age(c) < 0 || !fresh.length ? c : fresh.shift()));
   L = sh(L);
   const i = L.findIndex((c) => c.h < HOT);
   if (i > 0) L.unshift(L.splice(i, 1)[0]);
